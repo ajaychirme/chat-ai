@@ -1,4 +1,4 @@
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import logo from "./assets/6523800.jpg";
 
 function ChatApp() {
@@ -9,15 +9,23 @@ function ChatApp() {
     Date.now().toString(36) + Math.random().toString(36).substring(2, 8)
   );
 
+  useEffect(() => {
+    scrollToBottom();
+  }, [messages]); // assuming messages is your chat array
+  
+
   const scrollToBottom = () => {
     const container = chatContainerRef.current;
     if (container) {
-      container.scrollTo({
-        top: container.scrollHeight,
-        behavior: "smooth",
+      requestAnimationFrame(() => {
+        container.scrollTo({
+          top: container.scrollHeight + 50,
+          behavior: "smooth",
+        });
       });
     }
   };
+  
 
   const callServer = async (inputText) => {
     const response = await fetch("http://localhost:3001/chat", {
@@ -94,7 +102,7 @@ function ChatApp() {
       <div
         id="chat-container"
         ref={chatContainerRef}
-        className="container mx-auto max-w-3xl pb-[30px] px-2 overflow-y-auto scroll-smooth h-[calc(100vh-150px)]"
+        className="container mx-auto max-w-3xl pb-[30px] px-2 overflow-y-auto scroll-smooth h-[calc(100vh-240px)]"
       >
         {messages.map((msg, index) => (
           <div
